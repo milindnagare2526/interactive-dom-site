@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Webpage</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            transition: 0.3s;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="title">Hello World</h1>
+    <p id="text">Click the button to update content.</p>
+    <button id="btn">Click Me</button>
+
+    <script>
+        let clicks = 0;
+
+        document.getElementById("btn").addEventListener("click", function() {
+            clicks++;
+            document.getElementById("title").textContent = "Updated Successfully!";
+            document.getElementById("text").textContent = 
+                "Button clicked " + clicks + " times.";
+            document.body.style.backgroundColor = 
+                "#" + Math.floor(Math.random()*16777215).toString(16);
+        });
+    </script>
+
+</body>
+</html>
